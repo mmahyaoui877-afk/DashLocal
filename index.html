@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#120e1c">
+  <meta name="description" content="Tu espacio personal, organizado y privado.">
+  <title>DashLocal — tu espacio</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <aside class="sidebar" aria-label="Navegación principal">
+    <a class="brand" href="#" aria-label="DashLocal, inicio">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4h4A1.5 1.5 0 0 1 11 5.5v4A1.5 1.5 0 0 1 9.5 11h-4A1.5 1.5 0 0 1 4 9.5zM13 5.5A1.5 1.5 0 0 1 14.5 4h4A1.5 1.5 0 0 1 20 5.5v4a1.5 1.5 0 0 1-1.5 1.5h-4A1.5 1.5 0 0 1 13 9.5zM4 14.5A1.5 1.5 0 0 1 5.5 13h4a1.5 1.5 0 0 1 1.5 1.5v4A1.5 1.5 0 0 1 9.5 20h-4A1.5 1.5 0 0 1 4 18.5zM13 14h7v6h-7z"/></svg>
+      </span>
+      <span><span class="brand-name">DashLocal</span><span class="brand-note">Enlaces y notas en local</span></span>
+    </a>
+
+    <div class="clock-card" aria-label="Fecha, hora y tiempo actual">
+      <div class="clock-time" id="clock-time">--:--:--</div>
+      <div class="clock-date" id="clock-date"></div>
+      <p class="location-disclosure">
+        Si permites el acceso, tus coordenadas se envían a
+        <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a> (tiempo) y
+        <a href="https://www.bigdatacloud.com/" target="_blank" rel="noopener noreferrer">BigDataCloud</a> (ciudad). No se guardan.
+      </p>
+      <section class="weather-card" id="weather-card" hidden aria-label="Temperatura de tu ubicación actual">
+        <div class="weather-overview">
+          <span class="weather-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="16.5" cy="7.5" r="3"/><path d="M16.5 2.5v1m0 8v1m5-5h-1m-8 0h-1m7.5-3.5-.7.7m-5.6 5.6-.7.7"/><path d="M7.5 19.5a4.5 4.5 0 1 1 .8-8.9A5.5 5.5 0 0 1 19 13.5h.5a3 3 0 0 1 0 6z"/></svg>
+          </span>
+          <div class="weather-copy">
+            <p class="weather-label">Temperatura actual</p>
+            <div class="weather-location" id="weather-location"></div>
+          </div>
+          <output class="weather-temperature" id="weather-temperature" aria-label="Temperatura">--°C</output>
+        </div>
+      </section>
+    </div>
+
+    <div class="nav-label">Acceso rápido</div>
+    <nav class="section-nav" aria-label="Filtrar por sección">
+      <button class="nav-item" type="button" data-filter="todo" aria-pressed="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1.5"/><rect x="14" y="4" width="6" height="6" rx="1.5"/><rect x="4" y="14" width="6" height="6" rx="1.5"/><rect x="14" y="14" width="6" height="6" rx="1.5"/></svg>
+        Todo <span class="nav-count" id="count-todo">0</span>
+      </button>
+      <button class="nav-item" type="button" data-filter="estudios" aria-pressed="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 9 9-5 9 5-9 5z"/><path d="M7 11.2V16c2.8 2.4 7.2 2.4 10 0v-4.8M21 9v6"/></svg>
+        Estudios <span class="nav-count" id="count-estudios">0</span>
+      </button>
+      <button class="nav-item" type="button" data-filter="herramientas" aria-pressed="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.3 5.3L4 17l3 3 5.4-5.4a4 4 0 0 0 5.3-5.3l-2.5 2.5-2.8-2.8z"/></svg>
+        Herramientas <span class="nav-count" id="count-herramientas">0</span>
+      </button>
+      <button class="nav-item" type="button" data-filter="ocio" aria-pressed="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+        Ocio <span class="nav-count" id="count-ocio">0</span>
+      </button>
+    </nav>
+    <div class="sidebar-spacer"></div>
+    <div class="sidebar-actions">
+      <button class="side-action" type="button" id="import-button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3m0 0L8 7m4-4 4 4"/><path d="M5 13v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/></svg>
+        Importar (.json)
+      </button>
+      <button class="side-action" type="button" id="export-button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v12m0 0 4-4m-4 4-4-4"/><path d="M5 11V6a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v5"/></svg>
+        Exportar (.json)
+      </button>
+      <button class="side-action" type="button" id="theme-button" aria-label="Cambiar a modo claro">
+        <svg id="theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
+        <span id="theme-label">Cambiar a modo claro</span>
+      </button>
+    </div>
+    <p class="privacy-note">Tus enlaces y notas se guardan en este dispositivo.</p>
+    <input class="sr-only" type="file" id="import-file" accept=".json,application/json" aria-label="Selecciona un archivo JSON">
+  </aside>
+
+  <main>
+    <div class="main-inner">
+      <header class="page-heading">
+        <div>
+          <div class="eyebrow">Tu espacio personal</div>
+          <h1>Hola, qué bueno verte.</h1>
+          <p>Todo lo que necesitas, a un solo lugar.</p>
+        </div>
+        <div class="today-badge" id="today-badge"></div>
+      </header>
+
+      <section class="search-panel" aria-label="Búsqueda web">
+        <form class="search-form" id="search-form">
+          <label class="search-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg>
+            <span class="sr-only">Buscar en la web</span>
+            <input id="search-input" type="search" autocomplete="off" placeholder="¿Qué tienes en mente? Escribe !yt, !gh, !w..." aria-describedby="search-hint">
+          </label>
+          <button class="search-submit" type="submit">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg>
+            <span>Buscar</span>
+          </button>
+        </form>
+        <div class="search-hint" id="search-hint">
+          <strong>Atajos de búsqueda</strong>
+          <div class="shortcut-row">
+            <button class="shortcut" type="button" data-command="!g"><code>!g</code> Google</button>
+            <button class="shortcut" type="button" data-command="!yt"><code>!yt</code> YouTube</button>
+            <button class="shortcut" type="button" data-command="!gh"><code>!gh</code> GitHub</button>
+            <button class="shortcut" type="button" data-command="!w"><code>!w</code> Wikipedia</button>
+            <button class="shortcut" type="button" data-command="!d"><code>!d</code> DuckDuckGo</button>
+            <button class="shortcut" type="button" data-command="!ai"><code>!ai</code> Gemini</button>
+          </div>
+        </div>
+      </section>
+
+      <div class="bento-grid">
+        <section class="panel" id="studies-panel" aria-labelledby="studies-title">
+          <div class="panel-header">
+            <div class="panel-heading">
+              <span class="panel-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-5 9 5-9 5z"/><path d="M7 11.2V16c2.8 2.4 7.2 2.4 10 0v-4.8"/></svg></span>
+              <div><h2 class="panel-title" id="studies-title">Estudios y proyectos</h2><p class="panel-subtitle">Tus espacios de trabajo</p></div>
+            </div>
+          </div>
+          <div class="link-grid" id="studies-links"></div>
+          <button class="text-button add-link-button" type="button" data-open-dialog="link-dialog">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+            Nuevo enlace
+          </button>
+        </section>
+
+        <section class="panel" id="deadlines-panel" aria-labelledby="deadlines-title">
+          <div class="panel-header">
+            <div class="panel-heading">
+              <span class="panel-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4m8-4v4M4 10h16m-11 4 2 2 4-4"/></svg></span>
+              <div><h2 class="panel-title" id="deadlines-title">Plazos y fechas clave</h2><p class="panel-subtitle">Lo que viene pronto</p></div>
+            </div>
+          </div>
+          <div class="deadline-list" id="deadline-list"></div>
+          <button class="text-button deadline-add" type="button" data-open-dialog="deadline-dialog">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+            Nuevo recordatorio
+          </button>
+        </section>
+
+        <section class="panel" id="tools-panel" aria-labelledby="tools-title">
+          <div class="panel-header">
+            <div class="panel-heading">
+              <span class="panel-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.3 5.3L4 17l3 3 5.4-5.4a4 4 0 0 0 5.3-5.3l-2.5 2.5-2.8-2.8z"/></svg></span>
+              <div><h2 class="panel-title" id="tools-title">Herramientas y utilidades</h2><p class="panel-subtitle">Atajos para tu día a día</p></div>
+            </div>
+          </div>
+          <div class="tool-list" id="tool-links"></div>
+        </section>
+
+        <section class="panel" id="notes-panel" aria-labelledby="notes-title">
+          <div class="panel-header">
+            <div class="panel-heading">
+              <span class="panel-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8m-8 4h8"/></svg></span>
+              <div><h2 class="panel-title" id="notes-title">Bloc de notas rápidas</h2><p class="panel-subtitle">Se guarda automáticamente</p></div>
+            </div>
+          </div>
+          <label class="sr-only" for="notes">Escribe una nota rápida</label>
+          <textarea class="notes-area" id="notes" placeholder="Anota una idea antes de que se escape..."></textarea>
+          <div class="notes-status" id="notes-status" aria-live="polite">Guardado en este dispositivo</div>
+        </section>
+      </div>
+
+      <section class="panel entertainment" id="entertainment-panel" aria-label="Entretenimiento y acceso rápido">
+        <div class="entertainment-inner">
+          <div class="entertainment-title">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 10 6-10 6z"/><circle cx="12" cy="12" r="9"/></svg>
+            Entretenimiento y acceso rápido
+          </div>
+          <div class="entertainment-links" id="leisure-links"></div>
+        </div>
+      </section>
+      <footer>Hecho para ti · Tus datos permanecen en tu navegador</footer>
+    </div>
+  </main>
+
+  <dialog id="link-dialog" aria-labelledby="link-dialog-title">
+    <form class="dialog-content" id="link-form">
+      <div class="dialog-heading">
+        <div><h2 id="link-dialog-title">Añadir un enlace</h2><p>Guarda un acceso para tenerlo siempre a mano.</p></div>
+        <button class="dialog-close" type="button" data-close-dialog aria-label="Cerrar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+      <div class="form-fields">
+        <div class="field"><label for="link-title">Título</label><input id="link-title" name="title" maxlength="70" required placeholder="Por ejemplo, Mi curso"></div>
+        <div class="field"><label for="link-url">URL</label><input id="link-url" name="url" type="url" inputmode="url" required placeholder="https://ejemplo.com"></div>
+        <div class="field"><label for="link-section">Sección</label>
+          <select id="link-section" name="section" required>
+            <option value="estudios">Estudios y proyectos</option>
+            <option value="herramientas">Herramientas y utilidades</option>
+            <option value="ocio">Entretenimiento</option>
+          </select>
+        </div>
+        <div class="field"><label for="link-tag">Etiqueta</label><input id="link-tag" name="tag" maxlength="36" required placeholder="Por ejemplo, Clases"></div>
+      </div>
+      <div class="dialog-actions">
+        <button class="text-button" type="button" data-close-dialog>Cancelar</button>
+        <button class="primary-button" type="submit">Guardar enlace</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="deadline-dialog" aria-labelledby="deadline-dialog-title">
+    <form class="dialog-content" id="deadline-form">
+      <div class="dialog-heading">
+        <div><h2 id="deadline-dialog-title">Añadir recordatorio</h2><p>Ten presente esa fecha importante.</p></div>
+        <button class="dialog-close" type="button" data-close-dialog aria-label="Cerrar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+      <div class="form-fields">
+        <div class="field"><label for="deadline-title">Título</label><input id="deadline-title" name="title" maxlength="90" required placeholder="Por ejemplo, Entrega del proyecto"></div>
+        <div class="field"><label for="deadline-date">Fecha límite</label><input id="deadline-date" name="targetDate" type="date" required></div>
+      </div>
+      <div class="dialog-actions">
+        <button class="text-button" type="button" data-close-dialog>Cancelar</button>
+        <button class="primary-button" type="submit">Guardar fecha</button>
+      </div>
+    </form>
+  </dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/app.js" defer></script>
+</body>
+</html>
