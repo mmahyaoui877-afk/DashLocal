@@ -1,5 +1,7 @@
 # DashLocal
 
+> **🌐 Web:** [Abrir DashLocal](https://mmahyaoui877-afk.github.io/DashLocal/)
+
 DashLocal es una página de inicio personal, estática y adaptable que reúne enlaces, fechas clave, notas rápidas y búsquedas web en un único panel. Está hecha con HTML, CSS y JavaScript sin dependencias externas ni servicios de backend. Tus enlaces, notas y tema se guardan en el almacenamiento local del navegador (`localStorage`, clave `dashlocal_v1`). Si permites el acceso a tu ubicación, la ciudad y la temperatura actual aparecen junto al reloj; las coordenadas se envían a Open-Meteo para consultar el tiempo y a BigDataCloud para identificar la ciudad. No se guarda la ubicación.
 
 ## Funciones
